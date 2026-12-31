@@ -38,34 +38,28 @@ const slashCommands = []; //empty for now
 
 for (const file of fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'))) {
     try {
-        for(const file of fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'))) {
-            const command = require(path.join(commandsPath, file));
-
-            if(!command.name) {
-                console.error(`${file} is missing a name`);
-                continue;
-            }
-
-            if(!command.execute) {
-                console.error(`${file} is missing an execute function`);
-                continue;
-            }
-
-            if(!command.description) {
-                console.error(`${file} is missing a description`);
-                continue;
-            }
-            
-            client.commands.set(command.name, command);
-
-            slashCommands.push({
-                name: command.name,
-                description: command.description,
-                type: 1,
-            });
-
-            console.log(`Loaded command: ${command.name}`);
+        const command = require(path.join(commandsPath, file));
+        if(!command.name) {
+            console.error(`${file} is missing a name`);
+            continue;
         }
+        if(!command.execute) {
+            console.error(`${file} is missing an execute function`);
+            continue;
+        }
+        if(!command.description) {
+            console.error(`${file} is missing a description`);
+            continue;
+        }
+        
+        client.commands.set(command.name, command);
+        slashCommands.push({
+            name: command.name,
+            description: command.description,
+            type: 1,
+        });
+
+        console.log(`Loaded command: ${command.name}`);
     } catch (error) {
         console.error(`Error loading command file ${file}:`, error);
     }
@@ -138,4 +132,9 @@ client.once('ready', async () => {
     //invite link in console
     const inviteLink = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot%20applications.commands&permissions=8`;
     console.log(`Invite link: ${inviteLink} with adminstator`);
+});
+
+client.login(TOKEN).catch(error => {
+    console.error('Error logging in: ', error);
+    process.exit(1);
 });
