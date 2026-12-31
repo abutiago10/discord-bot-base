@@ -57,6 +57,7 @@ for (const file of fs.readdirSync(commandsPath).filter(file => file.endsWith('.j
             name: command.name,
             description: command.description,
             type: 1,
+            options: command.options || []
         });
 
         console.log(`Loaded command: ${command.name}`);
