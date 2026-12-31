@@ -133,4 +133,8 @@ client.once('ready', async () => {
         console.error('Error registering application commands in all servers the bot in: ', error
         )
     }
+
+    //invite link in console
+    const inviteLink = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot%20applications.commands&permissions=8`;
+    console.log(`Invite link: ${inviteLink} with adminstator`);
 });
