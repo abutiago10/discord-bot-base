@@ -25,7 +25,7 @@ if (missing.length > 0) {
 //commands here
 client.commands = new Collection();
 
-const commandsPath = path.join(__dirname, 'commands');
+const commandsPath = path.join(__dirname, '../commands');
 
 if (!fs.existsSync(commandsPath)) {
     console.error(`Commands directory not found at path: ${commandsPath}`);
