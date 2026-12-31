@@ -2,6 +2,7 @@
 
 const { Database } = require("st.db");
 const settingsDb = new Database('./database/settings.json');
+const { PermissionFlagsBits } = require("discord.js");
 
 module.exports = {
     name: "clear",
@@ -15,11 +16,33 @@ module.exports = {
         },
     ],
     async execute({interaction, client, args = [], message}) {
-        const minAmount = settingsDb.get('clear_min_amount') || 100;
+        const hasPermissions = interaction
+            ? interaction.memberPermissions?.has(PermissionFlagsBits.ManageMessages)
+            : message.member.permissions.has(PermissionFlagsBits.ManageMessages);
+        if(!hasPermissions) {
+            return (message || interaction).reply('You do not have permission to use this command.');
+        };
+
+        const maxAmount = settingsDb.get('clear_max_amount') || 100;
         const isSlash = !!interaction;
         const amount = isSlash
-            ? interaction.options.getInteger('amount') || 100
-            : parseInt(args[0]) || 100;
+            ? interaction.options.getInteger('amount') || minAmount
+            : parseInt(args[0]) || minAmount;
+        
+        if(amount < 1) amout = 1;
+        if(amount > maxAmount) amount = maxAmount; //set min and max
 
+        try {
+            const channel = isSlash ? interaction.channel : message.channel;
+            await channel.bulkDelete(amount + 1, true); //+1 to include the comamnd message
+            return (message || interaction).channel.send(`Successfully deleted ${amount} messages.`).then(msg => {
+                setTimeout(() => {
+                    msg.delete().catch(err => console.error('Error deleting confirmation message:', err));
+                }, 2000); // Delete the confirmation message after 2 seconds to keep the caht clean
+            });
+        } catch (error) {
+            console.error(`Error deleting messages:`, error);
+            return (message || interaction).reply('There was an error trying to delete messages.');
+        }
     }
 };
