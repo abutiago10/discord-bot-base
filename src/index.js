@@ -1,4 +1,4 @@
-const { Client, GatewayIntentBits, Collection, REST, Routes } = require('discord.js');
+const { Client, GatewayIntentBits, Collection, REST, Routes, ActivityType } = require('discord.js');
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });
 const { Database } = require('st.db');
 const fs = require('fs');
@@ -132,6 +132,34 @@ client.once('ready', async () => {
     //invite link in console
     const inviteLink = `https://discord.com/oauth2/authorize?client_id=${client.user.id}&scope=bot%20applications.commands&permissions=8`;
     console.log(`Invite link: ${inviteLink} with adminstator`);
+
+    //set status here
+    let currentStatus = null;
+
+    setInterval(() => {
+        const status = settingsDb.get('status');
+        if(status && status.text && status.type) {
+            const types = {
+                PLAYING: ActivityType.Playing,
+                STREAMING: ActivityType.Streaming,
+                LISTENING: ActivityType.Listening,
+                WATCHING: ActivityType.Watching,
+                COMPETING: ActivityType.Competing
+            };
+
+            const type = types[status.type.toUpperCase()];
+            if(type==undefined) {
+                return console.error(`Invalid status type: ${status.type}. Valid types are: PLAYING, STREAMING, LISTENING, WATCHING, COMPETING`); //return error to stop spamming
+            }
+            const newStatus = `${status.type.toUpperCase()}: ${status.text}`;
+            if (currentStatus === newStatus) {
+                return; //and do nothing
+            };
+            client.user.setActivity(status.text, { type });
+            currentStatus = newStatus;
+            console.log(`Status set to: ${status.type.toUpperCase()}: ${status.text}`);
+        };
+    }, 5000); //every 5 seconds check
 });
 
 client.login(TOKEN).catch(error => {
