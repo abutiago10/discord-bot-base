@@ -80,7 +80,7 @@ client.on('messageCreate', async message => {
     if(!command) return;
 
     try {
-        await command.execute(client, message, args);
+        await command.execute({client, message, args});
     } catch (error) {
         await console.error(`Error executing command ${commandName}:`, error);
         await message.reply('There was an error trying to execute that command!'); //added await because i remember it wont work without it if we do 2 stuff in the same time
