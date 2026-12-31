@@ -1,0 +1,32 @@
+{
+  "name": "discord-bot-base",
+  "version": "1.0.0",
+  "description": "discord bots base kit, use it instead of writing from scratch each time",
+  "keywords": [
+    "Discord",
+    "bots",
+    "discord",
+    "bots",
+    "starter",
+    "it"
+  ],
+  "homepage": "https://github.com/abutiago10/discord-bot-base#readme",
+  "bugs": {
+    "url": "https://github.com/abutiago10/discord-bot-base/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abutiago10/discord-bot-base.git"
+  },
+  "license": "ISC",
+  "author": "Nabil Shararra",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "/ping"
+  },
+  "dependencies": {
+    "discord.js": "^14.29.0",
+    "st.db": "^6.0.1"
+  }
+}
