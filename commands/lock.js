@@ -24,7 +24,7 @@ module.exports = {
 
         try {
             await channel.permissionOverwrites.edit(channel.guild.roles.everyone, { SendMessages: false });
-            return (message || interaction).reply(`Successfully locked ${channel}.`);
+            return (message || interaction).reply(`🔒 Successfully locked ${channel}.`);
         } catch (error) {
             console.error(`Error locking channel ${channel.name}:`, error);
             return (message || interaction).reply('There was an error trying to lock that channel.');

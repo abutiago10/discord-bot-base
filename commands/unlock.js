@@ -26,7 +26,7 @@ module.exports = {
 
         try {
             await channel.permissionOverwrites.edit(channel.guild.roles.everyone, { SendMessages: true });
-            return (message || interaction).reply(`Successfully unlocked ${channel}.`);
+            return (message || interaction).reply(`🔓 Successfully unlocked ${channel}.`);
         } catch (error) {
             console.error(`Error unlocking channel ${channel.name}:`, error);
             return (message || interaction).reply('There was an error trying to unlock that channel.');
