@@ -3,6 +3,7 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBit
 const { Database } = require('st.db');
 const fs = require('fs');
 const path = require('path');
+require('dotenv').config(); //load .env file
 
 
 //config
